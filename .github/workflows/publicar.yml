@@ -1,0 +1,26 @@
+# Publica la carpeta web/ en Cloudflare Pages (otra-mirada.pages.dev)
+# cada vez que se sube un cambio a la rama main.
+name: Publicar en Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Bajar el código
+        uses: actions/checkout@v6
+
+      - name: Publicar en Cloudflare Pages
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 98743b363e3ff4120b59ac4346c97fa2
+          command: pages deploy web --project-name=otra-mirada --branch=main
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
