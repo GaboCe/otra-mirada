@@ -314,24 +314,17 @@ footer small{display:block;color:var(--texto-3);font-size:.78rem;letter-spacing:
 .tile .nom{font-size:clamp(1.5rem,3.4vw,1.9rem);font-weight:500;transition:color .3s,transform .4s var(--suave)}
 .tile:hover .nom{color:var(--c);transform:translateX(6px)}
 .tile .cue{font-size:.86rem;text-align:right;color:var(--texto-3);max-width:24ch}
-.cuidado-tile{border-radius:0;border:0;border-left:3px solid var(--brasa);background:color-mix(in srgb,var(--brasa) 8%,transparent);margin-top:36px}
+.cuidado-tile{margin-top:36px}
 #hoy{max-width:none;padding-inline:0}
 .hoy{border-radius:0;border:0;border-block:1px solid var(--linea-oro);box-shadow:none;padding:clamp(56px,9vw,120px) max(20px,calc((100% - 1080px)/2))}
 
 /* ===== Sistema visual: editorial, sin recursos de plantilla ===== */
-:root{--r:4px}
-:focus-visible{border-radius:2px}
 /* Botones rectos, sin brillo ni vidrio */
-.btn{border-radius:3px;min-height:50px;padding:0 24px;font-weight:600;letter-spacing:.015em;transition:background .25s,border-color .25s,color .25s}
+.btn{border-radius:999px;min-height:50px;padding:0 24px;font-weight:600;letter-spacing:.015em;transition:background .25s,border-color .25s,color .25s}
 .btn:hover{transform:none}
 .btn:hover svg{transform:translateY(2px)}
 .btn-borde{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .portada .btn-borde{background:rgba(20,14,10,.4)}
-.pill-ayuda,.accion,.volver,.mini,.aviso,.cerrar{border-radius:3px}
-.panel{border-radius:8px 8px 0 0}
-@media (min-width:700px){.panel{border-radius:6px}}
-.lineas li,.opcion,.fav,.img-compartir{border-radius:4px}
-.opcion .oi{border-radius:3px}
 /* Tipografía: sin mayúsculas espaciadas ni palabras resaltadas */
 .lector-tema{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:1.15rem;letter-spacing:0;text-transform:none}
 .lector-tema i{display:none}
@@ -350,7 +343,6 @@ h1{animation:aparece 1.6s ease both .2s}
 .tile .nom{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:7px;transition:text-decoration-color .3s,color .3s}
 .tile:hover .nom{transform:none;color:var(--texto);text-decoration-color:var(--oro)}
 .tile:hover .cue{color:var(--texto-2)}
-.cuidado-tile .ico-c{display:none}
 .cuidado-tile{padding:20px 22px}
 /* Lector, calma y capas: planos, sin halos */
 .lector::before{background:rgba(18,12,8,.9)}
@@ -371,11 +363,10 @@ figure.cita{display:block;margin:26px 0 0;max-width:46ch;padding-left:20px;borde
 .enlace:hover{color:var(--texto);text-decoration-color:currentColor}
 .hoy .pie{margin-top:14px}
 /* Pie sereno, sin foto */
-footer{background:var(--pagina);border-top:1px solid var(--linea);margin-top:120px}
+footer{background:var(--pagina);border-top:0;margin-top:0}
 footer::before{display:none}
 footer .ancho{padding-block:72px 44px}
 #como{padding-top:clamp(56px,8vw,96px)}
-#como .promesa{border-radius:22px}
 
 </style>
 
@@ -621,7 +612,7 @@ const cab = t => `<div class="panel-cab"><h3 id="capa-t">${t}</h3><button class=
 
 /* Ayuda */
 function abrirAyuda(){
-  abrirCapa(cab("No estás solo")+`<p>Si estás pasando un momento muy difícil, estas líneas te atienden gratis y con reserva. Tocá el número o marcalo desde tu teléfono.</p>
+  abrirCapa(cab("Hay alguien para escucharte")+`<p>Si estás pasando un momento muy difícil, estas líneas te atienden gratis y con reserva. Tocá el número o marcalo desde tu teléfono.</p>
   <ul class="lineas">
     <li><span class="que">Si estás en peligro ahora</span><a href="tel:911">911</a></li>
     <li><span class="que">Si pensás en quitarte la vida (CABA y GBA)</span><a href="tel:135">135</a></li>
