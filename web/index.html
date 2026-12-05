@@ -333,13 +333,9 @@ footer small{display:block;color:var(--texto-3);font-size:.78rem;letter-spacing:
 .lineas li,.opcion,.fav,.img-compartir{border-radius:4px}
 .opcion .oi{border-radius:3px}
 /* Tipografía: sin mayúsculas espaciadas ni palabras resaltadas */
-.eti{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:1.2rem;letter-spacing:0;text-transform:none;color:var(--oro)}
-.eti::before{display:none}
-.hoy .fecha{letter-spacing:.01em;text-transform:none;font-size:.92rem;margin:2px 0 20px}
 .lector-tema{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:1.15rem;letter-spacing:0;text-transform:none}
 .lector-tema i{display:none}
 .ref .ver-mas{font-size:.84rem;font-weight:600;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--linea-oro)}
-h2 em{color:inherit;font-style:normal}
 .sub{font-size:1.05rem}
 /* Título: aparece entero, sin desenfoque letra por letra */
 h1 .l{animation:none}
@@ -363,10 +359,6 @@ h1{animation:aparece 1.6s ease both .2s}
 .capa{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,5,3,.72)}
 .menu.solido{backdrop-filter:none;-webkit-backdrop-filter:none}
 .menu.solido{background:var(--pagina)}
-/* Presentación */
-.intro{padding-top:clamp(72px,10vw,128px);text-align:center;max-width:820px}
-.intro h2{font-size:clamp(1.9rem,4.6vw,2.6rem);margin:0 auto 20px}
-.intro p{font-family:var(--f-display);font-size:clamp(1.25rem,2.6vw,1.5rem);line-height:1.55;color:var(--texto-2);margin:0 auto;max-width:40ch;text-wrap:pretty}
 /* Cita bíblica, siempre a la vista */
 figure.cita{display:block;margin:26px 0 0;max-width:46ch;padding-left:20px;border-left:1px solid var(--oro)}
 .cita-txt{margin:0;font-family:var(--f-display);font-style:italic;font-size:clamp(1.15rem,2.4vw,1.3rem);line-height:1.5;color:var(--texto);min-height:1.5em}
@@ -382,6 +374,8 @@ figure.cita{display:block;margin:26px 0 0;max-width:46ch;padding-left:20px;borde
 footer{background:var(--pagina);border-top:1px solid var(--linea);margin-top:120px}
 footer::before{display:none}
 footer .ancho{padding-block:72px 44px}
+#como{padding-top:clamp(56px,8vw,96px)}
+#como .promesa{border-radius:22px}
 
 </style>
 
@@ -402,7 +396,8 @@ footer .ancho{padding-block:72px 44px}
 <header class="portada noche" id="inicio" style="background-image:url(/media/mar-poster.jpg)">
   <video id="video" muted loop playsinline preload="none" aria-hidden="true" data-src="/media/mar.mp4"></video>
   <div class="ancho">
-        <h1 id="titulo" aria-label="Otra Mirada">Otra <span class="oro">Mirada</span></h1>
+        <p class="eyebrow sube" style="animation-delay:.15s">Palabras de la Biblia para tu día</p>
+    <h1 id="titulo" aria-label="Otra Mirada">Otra <span class="oro">Mirada</span></h1>
     <p class="bajada sube" style="animation-delay:1.3s">Elegí cómo te sentís y recibí una mirada desde la Biblia, en palabras de todos los días.</p>
     <div class="ctas sube" style="animation-delay:1.7s">
       <a class="btn" href="#sentir">Elegir cómo me siento
@@ -413,15 +408,25 @@ footer .ancho{padding-block:72px 44px}
 </header>
 
 <main>
-  <section class="ancho intro rev" id="como" aria-labelledby="como-t">
-    <h2 id="como-t">Un lugar tranquilo para vos</h2>
-    <p>No hace falta registrarte ni contar nada: lo que guardás queda solo en tu teléfono. Cada mirada trae la cita exacta de la Reina-Valera 1909 para que la leas con tus propios ojos. Y vas a tu ritmo, una mirada por vez.</p>
+  <section class="ancho" id="como" aria-labelledby="como-t">
+    <div class="cab rev">
+      <p class="eti">Cómo funciona</p>
+      <h2 id="como-t">Un lugar <em>tranquilo</em> para vos</h2>
+    </div>
+    <div class="promesas rev">
+      <div class="promesa"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+        <h3>Anónimo</h3><p>Sin cuentas ni formularios. Lo que guardás queda solo en tu teléfono.</p></div>
+      <div class="promesa"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5.5C5 4.5 8 4 12 6c4-2 7-1.5 9-.5v13c-2-1-5-1.5-9 .5-4-2-7-1.5-9-.5z"/><path d="M12 6v13.5"/></svg>
+        <h3>Con la cita exacta</h3><p>Cada mirada trae el versículo de la Reina-Valera 1909, para que lo leas con tus propios ojos.</p></div>
+      <div class="promesa"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.5l3 2"/></svg>
+        <h3>Sin apuro</h3><p>Una mirada por vez. Cuando quieras, tocá “Otra mirada” y aparece una nueva.</p></div>
+    </div>
   </section>
 
   <section class="ancho" id="sentir" aria-labelledby="sentir-t">
     <div class="cab">
       <h2 id="sentir-t">¿Cómo te sentís hoy?</h2>
-      <p class="sub">Tocá lo que más se parezca a lo que estás viviendo.</p>
+      <p class="sub">Tocá lo que más se parezca a lo que estás viviendo. No hace falta registrarte ni contar nada.</p>
     </div>
     <div id="grupos"></div>
     <button type="button" class="cuidado-tile" data-ayuda>
